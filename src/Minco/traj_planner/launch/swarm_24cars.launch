@@ -1,0 +1,661 @@
+<launch>
+    <!-- Attention! If you want to change the number of cars, you need to change 6 parts of configurations below -->  
+
+    <!-- ========== Configuration ========== -->
+    <!-- global parameters -->
+    <arg name="map_size_x" value="240.0"/>
+    <arg name="map_size_y" value="240.0"/>
+    <arg name="map_size_z" value="3.0"/>
+
+    <arg name="origin_x" value="-120.0"/>
+    <arg name="origin_y" value="-120.0"/>
+    <arg name="origin_z" value="0.1"/>
+
+    <!-- Part 1: The number of vehicles -->
+    <arg name="cars_num" value="24" />
+
+    <arg name="car_width" value="2.1" />
+    <arg name="car_length" value="4.80" />
+    <arg name="car_wheelbase" value="3.00" />
+    <arg name="car_front_suspension" value="0.93" />
+    <arg name="car_rear_suspension" value="1.10" />
+    <arg name="car_max_steering_angle" value="55.0" />
+    <arg name="car_d_cr" value="1.3864" />
+
+    <arg name="max_vel" value="6.0" />
+    <arg name="max_acc" value="3.0" />
+    <arg name="max_cur" value="0.3"/>
+
+    <!-- Part 2: The initial and goal positions of all vehicles -->
+    <arg name="car0_init_x" value="-5.0"/>
+    <arg name="car0_init_y" value="-50.0"/>
+    <arg name="car0_init_yaw" value="1.57"/>
+    <arg name="car0_target_x" value="-5.0"/>
+    <arg name="car0_target_y" value="40.0"/>
+    <arg name="car0_target_yaw" value="1.57"/>
+
+    <arg name="car1_init_x" value="0.0"/>
+    <arg name="car1_init_y" value="-50.0"/>
+    <arg name="car1_init_yaw" value="1.57"/>
+    <arg name="car1_target_x" value="0.0"/>
+    <arg name="car1_target_y" value="40.0"/>
+    <arg name="car1_target_yaw" value="1.57"/>
+
+    <arg name="car2_init_x" value="5.0"/>
+    <arg name="car2_init_y" value="-50.0"/>
+    <arg name="car2_init_yaw" value="1.57"/>
+    <arg name="car2_target_x" value="5.0"/>
+    <arg name="car2_target_y" value="40.0"/>
+    <arg name="car2_target_yaw" value="1.57"/>
+
+    <arg name="car3_init_x" value="-5.0"/>
+    <arg name="car3_init_y" value="-40.0"/>
+    <arg name="car3_init_yaw" value="1.57"/>
+    <arg name="car3_target_x" value="-5.0"/>
+    <arg name="car3_target_y" value="50.0"/>
+    <arg name="car3_target_yaw" value="1.57"/>
+
+    <arg name="car4_init_x" value="0.0"/>
+    <arg name="car4_init_y" value="-40.0"/>
+    <arg name="car4_init_yaw" value="1.57"/>
+    <arg name="car4_target_x" value="0.0"/>
+    <arg name="car4_target_y" value="50.0"/>
+    <arg name="car4_target_yaw" value="1.57"/>
+
+    <arg name="car5_init_x" value="5.0"/>
+    <arg name="car5_init_y" value="-40.0"/>
+    <arg name="car5_init_yaw" value="1.57"/>
+    <arg name="car5_target_x" value="5.0"/>
+    <arg name="car5_target_y" value="50.0"/>
+    <arg name="car5_target_yaw" value="1.57"/>
+
+    <arg name="car6_init_x" value="50.0"/>
+    <arg name="car6_init_y" value="-5.0"/>
+    <arg name="car6_init_yaw" value="3.14"/>
+    <arg name="car6_target_x" value="-40.0"/>
+    <arg name="car6_target_y" value="-5.0"/>
+    <arg name="car6_target_yaw" value="3.14"/>
+
+    <arg name="car7_init_x" value="50.0"/>
+    <arg name="car7_init_y" value="0.0"/>
+    <arg name="car7_init_yaw" value="3.14"/>
+    <arg name="car7_target_x" value="-40.0"/>
+    <arg name="car7_target_y" value="0.0"/>
+    <arg name="car7_target_yaw" value="3.14"/>
+
+    <arg name="car8_init_x" value="50.0"/>
+    <arg name="car8_init_y" value="5.0"/>
+    <arg name="car8_init_yaw" value="3.14"/>
+    <arg name="car8_target_x" value="-40.0"/>
+    <arg name="car8_target_y" value="5.0"/>
+    <arg name="car8_target_yaw" value="3.14"/>
+
+    <arg name="car9_init_x" value="40.0"/>
+    <arg name="car9_init_y" value="-5.0"/>
+    <arg name="car9_init_yaw" value="3.14"/>
+    <arg name="car9_target_x" value="-50.0"/>
+    <arg name="car9_target_y" value="-5.0"/>
+    <arg name="car9_target_yaw" value="3.14"/>
+
+    <arg name="car10_init_x" value="40.0"/>
+    <arg name="car10_init_y" value="0.0"/>
+    <arg name="car10_init_yaw" value="3.14"/>
+    <arg name="car10_target_x" value="-50.0"/>
+    <arg name="car10_target_y" value="0.0"/>
+    <arg name="car10_target_yaw" value="3.14"/>
+
+    <arg name="car11_init_x" value="40.0"/>
+    <arg name="car11_init_y" value="5.0"/>
+    <arg name="car11_init_yaw" value="3.14"/>
+    <arg name="car11_target_x" value="-50.0"/>
+    <arg name="car11_target_y" value="5.0"/>
+    <arg name="car11_target_yaw" value="3.14"/>
+
+    <arg name="car12_init_x" value="5.0"/>
+    <arg name="car12_init_y" value="50.0"/>
+    <arg name="car12_init_yaw" value="-1.57"/>
+    <arg name="car12_target_x" value="5.0"/>
+    <arg name="car12_target_y" value="-40.0"/>
+    <arg name="car12_target_yaw" value="-1.57"/>
+
+    <arg name="car13_init_x" value="0.0"/>
+    <arg name="car13_init_y" value="50.0"/>
+    <arg name="car13_init_yaw" value="-1.57"/>
+    <arg name="car13_target_x" value="0.0"/>
+    <arg name="car13_target_y" value="-40.0"/>
+    <arg name="car13_target_yaw" value="-1.57"/>
+
+    <arg name="car14_init_x" value="-5.0"/>
+    <arg name="car14_init_y" value="50.0"/>
+    <arg name="car14_init_yaw" value="-1.57"/>
+    <arg name="car14_target_x" value="-5.0"/>
+    <arg name="car14_target_y" value="-40.0"/>
+    <arg name="car14_target_yaw" value="-1.57"/>
+
+    <arg name="car15_init_x" value="5.0"/>
+    <arg name="car15_init_y" value="40.0"/>
+    <arg name="car15_init_yaw" value="-1.57"/>
+    <arg name="car15_target_x" value="5.0"/>
+    <arg name="car15_target_y" value="-50.0"/>
+    <arg name="car15_target_yaw" value="-1.57"/>
+
+    <arg name="car16_init_x" value="0.0"/>
+    <arg name="car16_init_y" value="40.0"/>
+    <arg name="car16_init_yaw" value="-1.57"/>
+    <arg name="car16_target_x" value="0.0"/>
+    <arg name="car16_target_y" value="-50.0"/>
+    <arg name="car16_target_yaw" value="-1.57"/>
+
+    <arg name="car17_init_x" value="-5.0"/>
+    <arg name="car17_init_y" value="40.0"/>
+    <arg name="car17_init_yaw" value="-1.57"/>
+    <arg name="car17_target_x" value="-5.0"/>
+    <arg name="car17_target_y" value="-50.0"/>
+    <arg name="car17_target_yaw" value="-1.57"/>
+
+    <arg name="car18_init_x" value="-50.0"/>
+    <arg name="car18_init_y" value="5.0"/>
+    <arg name="car18_init_yaw" value="0.0"/>
+    <arg name="car18_target_x" value="40.0"/>
+    <arg name="car18_target_y" value="5.0"/>
+    <arg name="car18_target_yaw" value="0.0"/>
+
+    <arg name="car19_init_x" value="-50.0"/>
+    <arg name="car19_init_y" value="0.0"/>
+    <arg name="car19_init_yaw" value="0.0"/>
+    <arg name="car19_target_x" value="40.0"/>
+    <arg name="car19_target_y" value="0.0"/>
+    <arg name="car19_target_yaw" value="0.0"/>
+
+    <arg name="car20_init_x" value="-50.0"/>
+    <arg name="car20_init_y" value="-5.0"/>
+    <arg name="car20_init_yaw" value="0.0"/>
+    <arg name="car20_target_x" value="40.0"/>
+    <arg name="car20_target_y" value="-5.0"/>
+    <arg name="car20_target_yaw" value="0.0"/>
+
+    <arg name="car21_init_x" value="-40.0"/>
+    <arg name="car21_init_y" value="5.0"/>
+    <arg name="car21_init_yaw" value="0.0"/>
+    <arg name="car21_target_x" value="50.0"/>
+    <arg name="car21_target_y" value="5.0"/>
+    <arg name="car21_target_yaw" value="0.0"/>
+
+    <arg name="car22_init_x" value="-40.0"/>
+    <arg name="car22_init_y" value="0.0"/>
+    <arg name="car22_init_yaw" value="0.0"/>
+    <arg name="car22_target_x" value="50.0"/>
+    <arg name="car22_target_y" value="0.0"/>
+    <arg name="car22_target_yaw" value="0.0"/>
+
+    <arg name="car23_init_x" value="-40.0"/>
+    <arg name="car23_init_y" value="-5.0"/>
+    <arg name="car23_init_yaw" value="0.0"/>
+    <arg name="car23_target_x" value="50.0"/>
+    <arg name="car23_target_y" value="-5.0"/>
+    <arg name="car23_target_yaw" value="0.0"/>
+    <!-- =================================== -->
+
+    <!-- Planning parameters -->
+    <param name="planning/time_budget" value="30.0"/>
+    <param name="planning/traj_piece_duration" value="4.0"/>
+    <param name="planning/traj_res" value="8"/>
+    <param name="planning/dense_traj_res" value="20"/>
+
+    <param name="search/horizon"                   value="50"/>
+    <param name="search/yaw_resolution"            value="0.3"/>
+    <param name="search/lambda_heu"                value="5.0"/>
+    <param name="search/allocate_num"              value="100000"/>
+    <param name="search/check_num"                 value="5"/>
+    <param name="search/max_search_time"           value="1000.1"/>
+    <param name="search/traj_forward_penalty"      value="1.0"/>
+    <param name="search/traj_back_penalty"         value="2.5"/>
+    <param name="search/traj_gear_switch_penalty"  value="15.0"/>
+    <param name="search/traj_steer_penalty"        value="0.5"/>
+    <param name="search/traj_steer_change_penalty" value="0.0"/>
+    <param name="search/step_arc"                  value="0.9"/>
+    <param name="search/checkl"                    value="0.9"/>
+
+    <param name="search/max_vel" value="$(arg max_vel)" />
+    <param name="search/max_acc" value="$(arg max_acc)" />
+    <param name="search/max_cur" value="$(arg max_cur)" />
+
+    <param name="optimizing/traj_resolution"       value="8"/>
+    <param name="optimizing/des_traj_resolution"   value="20"/>
+    <param name="optimizing/wei_sta_obs"           value="000.0"/>
+    <param name="optimizing/wei_feas"              value="1000.0"/>
+    <param name="optimizing/wei_uniform"           value="000.0"/>
+    <param name="optimizing/wei_sqrvar"            value="100.0"/>
+    <param name="optimizing/wei_time"              value="100.0"/>
+    <param name="optimizing/dyn_obs_clearance"     value="1.0"/>
+    <!-- Two-stage optimization parameters -->
+    <!-- Stage 1: Initial optimization with lower weights -->
+    <param name="optimizing/wei_surround_stage1"   value="0.0"/>
+    <param name="optimizing/wei_topo_stage1"       value="500.0"/>
+    <!-- Stage 2: Refinement with higher weights -->
+    <param name="optimizing/wei_surround_stage2"   value="20000.0"/>
+    <param name="optimizing/wei_topo_stage2"       value="20000.0"/>
+
+    <param name="optimizing/max_vel"               value="$(arg max_vel)"/>
+    <param name="optimizing/min_vel"               value="-$(arg max_vel)"/>
+    <param name="optimizing/max_acc"               value="$(arg max_acc)"/>
+    <param name="optimizing/min_acc"               value="-$(arg max_acc)"/>
+    <param name="optimizing/max_cur"               value="$(arg max_cur)"/>
+    <!-- <param name="optimizing/traj_piece_duration"   value="1.0"/> -->
+    <param name="optimizing/max_low_vel"           value="16.0"/>
+    <param name="optimizing/max_low_acc"           value="2.5"/>
+    <param name="optimizing/half_margin"           value="0.25"/>
+
+    <!-- launch RViz -->
+    <include file="$(find traj_planner)/launch/rviz.launch"/>
+
+    <!-- launch map generator -->
+    <node pkg="map_generator" name="map_generator_easy" type="map_generator_easy.py" output="screen" respawn="true">
+        <param name="map/x_size" value="$(arg map_size_x)"/>
+        <param name="map/y_size" value="$(arg map_size_y)"/>
+        <param name="map/z_size" value="$(arg map_size_z)"/>
+        <param name="map/resolution" value="0.1"/>
+        <param name="map/add_floor" value="false"/>
+        <param name="map/add_ceiling" value="false"/>
+        <param name="sensing/rate" value="1.0"/>
+    </node>
+
+    <!-- launch Swarm Bridge -->
+    <include file="$(find swarm_bridge)/launch/bridge.launch">
+        <arg name="car_id" value="999" />
+        <arg name="broadcast_ip" value="127.0.0.255" />
+    </include>
+
+    <!-- set global parameters -->
+    <param name="/map_size_x" value="$(arg map_size_x)"/>
+    <param name="/map_size_y" value="$(arg map_size_y)"/>
+    <param name="/map_size_z" value="$(arg map_size_z)"/>
+    <param name="/origin_x" value="$(arg origin_x)"/>
+    <param name="/origin_y" value="$(arg origin_y)"/>
+    <param name="/origin_z" value="$(arg origin_z)"/>
+    <param name="/cars_num" value="$(arg cars_num)"/>
+
+    <param name="/car_width" value="$(arg car_width)"/>
+    <param name="/car_length" value="$(arg car_length)"/>
+    <param name="/car_wheelbase" value="$(arg car_wheelbase)"/>
+    <param name="/car_front_suspension" value="$(arg car_front_suspension)"/>
+    <param name="/car_rear_suspension" value="$(arg car_rear_suspension)"/>
+    <param name="/car_max_steering_angle" value="$(arg car_max_steering_angle)"/>
+    <param name="/car_d_cr" value="$(arg car_d_cr)"/>
+
+    <!-- Part 3: set vehicle configurations -->
+    <param name="/target_x_0" value="$(arg car0_target_x)"/>
+    <param name="/target_y_0" value="$(arg car0_target_y)"/>
+    <param name="/target_yaw_0" value="$(arg car0_target_yaw)"/>
+    <param name="/target_x_1" value="$(arg car1_target_x)"/>
+    <param name="/target_y_1" value="$(arg car1_target_y)"/>
+    <param name="/target_yaw_1" value="$(arg car1_target_yaw)"/>
+    <param name="/target_x_2" value="$(arg car2_target_x)"/>
+    <param name="/target_y_2" value="$(arg car2_target_y)"/>
+    <param name="/target_yaw_2" value="$(arg car2_target_yaw)"/>
+    <param name="/target_x_3" value="$(arg car3_target_x)"/>
+    <param name="/target_y_3" value="$(arg car3_target_y)"/>
+    <param name="/target_yaw_3" value="$(arg car3_target_yaw)"/>
+    <param name="/target_x_4" value="$(arg car4_target_x)"/>
+    <param name="/target_y_4" value="$(arg car4_target_y)"/>
+    <param name="/target_yaw_4" value="$(arg car4_target_yaw)"/>
+    <param name="/target_x_5" value="$(arg car5_target_x)"/>
+    <param name="/target_y_5" value="$(arg car5_target_y)"/>
+    <param name="/target_yaw_5" value="$(arg car5_target_yaw)"/>
+    <param name="/target_x_6" value="$(arg car6_target_x)"/>
+    <param name="/target_y_6" value="$(arg car6_target_y)"/>
+    <param name="/target_yaw_6" value="$(arg car6_target_yaw)"/>
+    <param name="/target_x_7" value="$(arg car7_target_x)"/>
+    <param name="/target_y_7" value="$(arg car7_target_y)"/>
+    <param name="/target_yaw_7" value="$(arg car7_target_yaw)"/>
+    <param name="/target_x_8" value="$(arg car8_target_x)"/>
+    <param name="/target_y_8" value="$(arg car8_target_y)"/>
+    <param name="/target_yaw_8" value="$(arg car8_target_yaw)"/>
+    <param name="/target_x_9" value="$(arg car9_target_x)"/>
+    <param name="/target_y_9" value="$(arg car9_target_y)"/>
+    <param name="/target_yaw_9" value="$(arg car9_target_yaw)"/>
+    <param name="/target_x_10" value="$(arg car10_target_x)"/>
+    <param name="/target_y_10" value="$(arg car10_target_y)"/>
+    <param name="/target_yaw_10" value="$(arg car10_target_yaw)"/>
+    <param name="/target_x_11" value="$(arg car11_target_x)"/>
+    <param name="/target_y_11" value="$(arg car11_target_y)"/>
+    <param name="/target_yaw_11" value="$(arg car11_target_yaw)"/>
+    <param name="/target_x_12" value="$(arg car12_target_x)"/>
+    <param name="/target_y_12" value="$(arg car12_target_y)"/>
+    <param name="/target_yaw_12" value="$(arg car12_target_yaw)"/>
+    <param name="/target_x_13" value="$(arg car13_target_x)"/>
+    <param name="/target_y_13" value="$(arg car13_target_y)"/>
+    <param name="/target_yaw_13" value="$(arg car13_target_yaw)"/>
+    <param name="/target_x_14" value="$(arg car14_target_x)"/>
+    <param name="/target_y_14" value="$(arg car14_target_y)"/>
+    <param name="/target_yaw_14" value="$(arg car14_target_yaw)"/>
+    <param name="/target_x_15" value="$(arg car15_target_x)"/>
+    <param name="/target_y_15" value="$(arg car15_target_y)"/>
+    <param name="/target_yaw_15" value="$(arg car15_target_yaw)"/>
+    <param name="/target_x_16" value="$(arg car16_target_x)"/>
+    <param name="/target_y_16" value="$(arg car16_target_y)"/>
+    <param name="/target_yaw_16" value="$(arg car16_target_yaw)"/>
+    <param name="/target_x_17" value="$(arg car17_target_x)"/>
+    <param name="/target_y_17" value="$(arg car17_target_y)"/>
+    <param name="/target_yaw_17" value="$(arg car17_target_yaw)"/>
+    <param name="/target_x_18" value="$(arg car18_target_x)"/>
+    <param name="/target_y_18" value="$(arg car18_target_y)"/>
+    <param name="/target_yaw_18" value="$(arg car18_target_yaw)"/>
+    <param name="/target_x_19" value="$(arg car19_target_x)"/>
+    <param name="/target_y_19" value="$(arg car19_target_y)"/>
+    <param name="/target_yaw_19" value="$(arg car19_target_yaw)"/>
+    <param name="/target_x_20" value="$(arg car20_target_x)"/>
+    <param name="/target_y_20" value="$(arg car20_target_y)"/>
+    <param name="/target_yaw_20" value="$(arg car20_target_yaw)"/>
+    <param name="/target_x_21" value="$(arg car21_target_x)"/>
+    <param name="/target_y_21" value="$(arg car21_target_y)"/>
+    <param name="/target_yaw_21" value="$(arg car21_target_yaw)"/>
+    <param name="/target_x_22" value="$(arg car22_target_x)"/>
+    <param name="/target_y_22" value="$(arg car22_target_y)"/>
+    <param name="/target_yaw_22" value="$(arg car22_target_yaw)"/>
+    <param name="/target_x_23" value="$(arg car23_target_x)"/>
+    <param name="/target_y_23" value="$(arg car23_target_y)"/>
+    <param name="/target_yaw_23" value="$(arg car23_target_yaw)"/>
+
+
+    <param name="/init_x_0" value="$(arg car0_init_x)"/>
+    <param name="/init_y_0" value="$(arg car0_init_y)"/>
+    <param name="/init_yaw_0" value="$(arg car0_init_yaw)"/>
+    <param name="/init_x_1" value="$(arg car1_init_x)"/>
+    <param name="/init_y_1" value="$(arg car1_init_y)"/>
+    <param name="/init_yaw_1" value="$(arg car1_init_yaw)"/>
+    <param name="/init_x_2" value="$(arg car2_init_x)"/>
+    <param name="/init_y_2" value="$(arg car2_init_y)"/>
+    <param name="/init_yaw_2" value="$(arg car2_init_yaw)"/>
+    <param name="/init_x_3" value="$(arg car3_init_x)"/>
+    <param name="/init_y_3" value="$(arg car3_init_y)"/>
+    <param name="/init_yaw_3" value="$(arg car3_init_yaw)"/>
+    <param name="/init_x_4" value="$(arg car4_init_x)"/>
+    <param name="/init_y_4" value="$(arg car4_init_y)"/>
+    <param name="/init_yaw_4" value="$(arg car4_init_yaw)"/>
+    <param name="/init_x_5" value="$(arg car5_init_x)"/>
+    <param name="/init_y_5" value="$(arg car5_init_y)"/>
+    <param name="/init_yaw_5" value="$(arg car5_init_yaw)"/>
+    <param name="/init_x_6" value="$(arg car6_init_x)"/>
+    <param name="/init_y_6" value="$(arg car6_init_y)"/>
+    <param name="/init_yaw_6" value="$(arg car6_init_yaw)"/>
+    <param name="/init_x_7" value="$(arg car7_init_x)"/>
+    <param name="/init_y_7" value="$(arg car7_init_y)"/>
+    <param name="/init_yaw_7" value="$(arg car7_init_yaw)"/>
+    <param name="/init_x_8" value="$(arg car8_init_x)"/>
+    <param name="/init_y_8" value="$(arg car8_init_y)"/>
+    <param name="/init_yaw_8" value="$(arg car8_init_yaw)"/>
+    <param name="/init_x_9" value="$(arg car9_init_x)"/>
+    <param name="/init_y_9" value="$(arg car9_init_y)"/>
+    <param name="/init_yaw_9" value="$(arg car9_init_yaw)"/>
+    <param name="/init_x_10" value="$(arg car10_init_x)"/>
+    <param name="/init_y_10" value="$(arg car10_init_y)"/>
+    <param name="/init_yaw_10" value="$(arg car10_init_yaw)"/>
+    <param name="/init_x_11" value="$(arg car11_init_x)"/>
+    <param name="/init_y_11" value="$(arg car11_init_y)"/>
+    <param name="/init_yaw_11" value="$(arg car11_init_yaw)"/>
+    <param name="/init_x_12" value="$(arg car12_init_x)"/>
+    <param name="/init_y_12" value="$(arg car12_init_y)"/>
+    <param name="/init_yaw_12" value="$(arg car12_init_yaw)"/>
+    <param name="/init_x_13" value="$(arg car13_init_x)"/>
+    <param name="/init_y_13" value="$(arg car13_init_y)"/>
+    <param name="/init_yaw_13" value="$(arg car13_init_yaw)"/>
+    <param name="/init_x_14" value="$(arg car14_init_x)"/>
+    <param name="/init_y_14" value="$(arg car14_init_y)"/>
+    <param name="/init_yaw_14" value="$(arg car14_init_yaw)"/>
+    <param name="/init_x_15" value="$(arg car15_init_x)"/>
+    <param name="/init_y_15" value="$(arg car15_init_y)"/>
+    <param name="/init_yaw_15" value="$(arg car15_init_yaw)"/>
+    <param name="/init_x_16" value="$(arg car16_init_x)"/>
+    <param name="/init_y_16" value="$(arg car16_init_y)"/>
+    <param name="/init_yaw_16" value="$(arg car16_init_yaw)"/>
+    <param name="/init_x_17" value="$(arg car17_init_x)"/>
+    <param name="/init_y_17" value="$(arg car17_init_y)"/>
+    <param name="/init_yaw_17" value="$(arg car17_init_yaw)"/>
+    <param name="/init_x_18" value="$(arg car18_init_x)"/>
+    <param name="/init_y_18" value="$(arg car18_init_y)"/>
+    <param name="/init_yaw_18" value="$(arg car18_init_yaw)"/>
+    <param name="/init_x_19" value="$(arg car19_init_x)"/>
+    <param name="/init_y_19" value="$(arg car19_init_y)"/>
+    <param name="/init_yaw_19" value="$(arg car19_init_yaw)"/>
+    <param name="/init_x_20" value="$(arg car20_init_x)"/>
+    <param name="/init_y_20" value="$(arg car20_init_y)"/>
+    <param name="/init_yaw_20" value="$(arg car20_init_yaw)"/>
+    <param name="/init_x_21" value="$(arg car21_init_x)"/>
+    <param name="/init_y_21" value="$(arg car21_init_y)"/>
+    <param name="/init_yaw_21" value="$(arg car21_init_yaw)"/>
+    <param name="/init_x_22" value="$(arg car22_init_x)"/>
+    <param name="/init_y_22" value="$(arg car22_init_y)"/>
+    <param name="/init_yaw_22" value="$(arg car22_init_yaw)"/>
+    <param name="/init_x_23" value="$(arg car23_init_x)"/>
+    <param name="/init_y_23" value="$(arg car23_init_y)"/>
+    <param name="/init_yaw_23" value="$(arg car23_init_yaw)"/>
+
+
+    <!-- Part 4: Interaction matrix: <i,j> means the interaction between the i'th and j'th vehicle -->
+    <rosparam param="decision_int"> [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 
+                                     0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                     0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                     0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                     0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                     0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+                                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0] </rosparam>
+
+    <!-- Launch multi-vehicle manager, using predefined args -->
+    <node pkg="traj_planner" name="multi_car_manager" type="multi_car_manager" output="screen">
+        <!-- Part 5: list of car id -->
+        <rosparam param="car_ids">[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]</rosparam>
+    </node>
+
+    <!-- Part 6: launch simulators -->
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="0"/>
+        <arg name="init_x" value="$(arg car0_init_x)"/>
+        <arg name="init_y" value="$(arg car0_init_y)"/>
+        <arg name="init_yaw" value="$(arg car0_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="1"/>
+        <arg name="init_x" value="$(arg car1_init_x)"/>
+        <arg name="init_y" value="$(arg car1_init_y)"/>
+        <arg name="init_yaw" value="$(arg car1_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="2"/>
+        <arg name="init_x" value="$(arg car2_init_x)"/>
+        <arg name="init_y" value="$(arg car2_init_y)"/>
+        <arg name="init_yaw" value="$(arg car2_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="3"/>
+        <arg name="init_x" value="$(arg car3_init_x)"/>
+        <arg name="init_y" value="$(arg car3_init_y)"/>
+        <arg name="init_yaw" value="$(arg car3_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="4"/>
+        <arg name="init_x" value="$(arg car4_init_x)"/>
+        <arg name="init_y" value="$(arg car4_init_y)"/>
+        <arg name="init_yaw" value="$(arg car4_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="5"/>
+        <arg name="init_x" value="$(arg car5_init_x)"/>
+        <arg name="init_y" value="$(arg car5_init_y)"/>
+        <arg name="init_yaw" value="$(arg car5_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="6"/>
+        <arg name="init_x" value="$(arg car6_init_x)"/>
+        <arg name="init_y" value="$(arg car6_init_y)"/>
+        <arg name="init_yaw" value="$(arg car6_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="7"/>
+        <arg name="init_x" value="$(arg car7_init_x)"/>
+        <arg name="init_y" value="$(arg car7_init_y)"/>
+        <arg name="init_yaw" value="$(arg car7_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="8"/>
+        <arg name="init_x" value="$(arg car8_init_x)"/>
+        <arg name="init_y" value="$(arg car8_init_y)"/>
+        <arg name="init_yaw" value="$(arg car8_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="9"/>
+        <arg name="init_x" value="$(arg car9_init_x)"/>
+        <arg name="init_y" value="$(arg car9_init_y)"/>
+        <arg name="init_yaw" value="$(arg car9_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="10"/>
+        <arg name="init_x" value="$(arg car10_init_x)"/>
+        <arg name="init_y" value="$(arg car10_init_y)"/>
+        <arg name="init_yaw" value="$(arg car10_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="11"/>
+        <arg name="init_x" value="$(arg car11_init_x)"/>
+        <arg name="init_y" value="$(arg car11_init_y)"/>
+        <arg name="init_yaw" value="$(arg car11_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="12"/>
+        <arg name="init_x" value="$(arg car12_init_x)"/>
+        <arg name="init_y" value="$(arg car12_init_y)"/>
+        <arg name="init_yaw" value="$(arg car12_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="13"/>
+        <arg name="init_x" value="$(arg car13_init_x)"/>
+        <arg name="init_y" value="$(arg car13_init_y)"/>
+        <arg name="init_yaw" value="$(arg car13_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="14"/>
+        <arg name="init_x" value="$(arg car14_init_x)"/>
+        <arg name="init_y" value="$(arg car14_init_y)"/>
+        <arg name="init_yaw" value="$(arg car14_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="15"/>
+        <arg name="init_x" value="$(arg car15_init_x)"/>
+        <arg name="init_y" value="$(arg car15_init_y)"/>
+        <arg name="init_yaw" value="$(arg car15_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="16"/>
+        <arg name="init_x" value="$(arg car16_init_x)"/>
+        <arg name="init_y" value="$(arg car16_init_y)"/>
+        <arg name="init_yaw" value="$(arg car16_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="17"/>
+        <arg name="init_x" value="$(arg car17_init_x)"/>
+        <arg name="init_y" value="$(arg car17_init_y)"/>
+        <arg name="init_yaw" value="$(arg car17_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="18"/>
+        <arg name="init_x" value="$(arg car18_init_x)"/>
+        <arg name="init_y" value="$(arg car18_init_y)"/>
+        <arg name="init_yaw" value="$(arg car18_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="19"/>
+        <arg name="init_x" value="$(arg car19_init_x)"/>
+        <arg name="init_y" value="$(arg car19_init_y)"/>
+        <arg name="init_yaw" value="$(arg car19_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="20"/>
+        <arg name="init_x" value="$(arg car20_init_x)"/>
+        <arg name="init_y" value="$(arg car20_init_y)"/>
+        <arg name="init_yaw" value="$(arg car20_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="21"/>
+        <arg name="init_x" value="$(arg car21_init_x)"/>
+        <arg name="init_y" value="$(arg car21_init_y)"/>
+        <arg name="init_yaw" value="$(arg car21_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="22"/>
+        <arg name="init_x" value="$(arg car22_init_x)"/>
+        <arg name="init_y" value="$(arg car22_init_y)"/>
+        <arg name="init_yaw" value="$(arg car22_init_yaw)"/>
+    </include>
+
+    <include file="$(find traj_planner)/launch/simulator.launch">
+        <arg name="cars_num" value="$(arg cars_num)"/>
+        <arg name="car_id" value="23"/>
+        <arg name="init_x" value="$(arg car23_init_x)"/>
+        <arg name="init_y" value="$(arg car23_init_y)"/>
+        <arg name="init_yaw" value="$(arg car23_init_yaw)"/>
+    </include>
+
+
+</launch>
