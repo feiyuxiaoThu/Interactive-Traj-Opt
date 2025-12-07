@@ -5,7 +5,7 @@ Code in this repo is about the Topology-Driven interactive trajectory optimizati
 
 **Related Paper**: 
 
-[Topology-Driven Trajectory Optimization for Modelling Controllable Interactions within Multi-Vehicle Scenarios]([https://arxiv.org/abs/2503.05471](https://ieeexplore.ieee.org/document/11247081)). Changjia Ma, Yi Zhao, Zhongxue Gan, Bingzhao Gao, [Wenchao Ding](https://wenchaoding.github.io/personal/index.html), Accepted by **IROS 2025**.
+Topology-Driven Trajectory Optimization for Modelling Controllable Interactions within Multi-Vehicle Scenarios([IEEE](https://ieeexplore.ieee.org/document/11247081), [arxiv](https://arxiv.org/abs/2503.05471)). Changjia Ma, Yi Zhao, Zhongxue Gan, Bingzhao Gao, [Wenchao Ding](https://wenchaoding.github.io/personal/index.html), Accepted by **IROS 2025**.
 
 **Project page**: [link](https://leon-redfield.github.io/Interactive-Traj-Opt/). Videos about this project can be found there.
 
