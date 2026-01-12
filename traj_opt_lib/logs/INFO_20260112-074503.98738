@@ -1,0 +1,31 @@
+Log file created at: 2026/01/12 07:45:03
+Running on machine: 8636a763381c
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I0112 07:45:03.000167 98738 test_simple_planning.cpp:18] ========================================
+I0112 07:45:03.000870 98738 test_simple_planning.cpp:19] Simple Planning Test
+I0112 07:45:03.000875 98738 test_simple_planning.cpp:20] ========================================
+I0112 07:45:03.024452 98738 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 07:45:03.024464 98738 planner.cpp:18] Planner initialized successfully
+I0112 07:45:03.024466 98738 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 07:45:03.024487 98738 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 07:45:03.024489 98738 planner.cpp:33] Map set
+I0112 07:45:03.024490 98738 test_simple_planning.cpp:80] Planning from (0, -40) to (0, 40)
+I0112 07:45:03.024497 98738 planner.cpp:64] Planning from (0, -40, 1.57) to (0, 40, 1.57)
+I0112 07:45:03.024498 98738 planner.cpp:68] Stage 1: Path searching...
+W0112 07:45:03.807376 98738 kino_astar.cpp:260] one shot! iter num: 73
+I0112 07:45:03.808833 98738 planner.cpp:77] Path search completed: 154 waypoints
+I0112 07:45:03.808843 98738 planner.cpp:80] Stage 2: Trajectory optimization...
+I0112 07:45:04.165897 98738 traj_optimizer.cpp:115] L-BFGS optimization succeeded in 0.356788 seconds
+I0112 07:45:04.166987 98738 planner.cpp:89] Trajectory optimization completed: 153 pieces
+I0112 07:45:04.167965 98738 planner.cpp:119] Planning succeeded in 1.14347 seconds, 100 iterations
+I0112 07:45:04.167970 98738 test_simple_planning.cpp:87] Planning succeeded!
+I0112 07:45:04.167971 98738 test_simple_planning.cpp:88]   Planning time: 1.14347 seconds
+I0112 07:45:04.167973 98738 test_simple_planning.cpp:89]   Iterations: 100
+I0112 07:45:04.167974 98738 test_simple_planning.cpp:90]   Trajectory points: 101
+I0112 07:45:04.167975 98738 test_simple_planning.cpp:93] First 5 trajectory points:
+I0112 07:45:04.167976 98738 test_simple_planning.cpp:96]   [0] x=0.000395049, y=-39.5039, yaw=1.57, v=0.648882
+I0112 07:45:04.167980 98738 test_simple_planning.cpp:96]   [1] x=0.00062226, y=-39.2186, yaw=1.57, v=0.886826
+I0112 07:45:04.167982 98738 test_simple_planning.cpp:96]   [2] x=0.000902826, y=-38.8663, yaw=1.57, v=1.06018
+I0112 07:45:04.167984 98738 test_simple_planning.cpp:96]   [3] x=0.00123686, y=-38.4468, yaw=1.57, v=1.23532
+I0112 07:45:04.167985 98738 test_simple_planning.cpp:96]   [4] x=0.00162316, y=-37.9617, yaw=1.57, v=1.41594
+I0112 07:45:04.167989 98738 test_simple_planning.cpp:100] Test PASSED

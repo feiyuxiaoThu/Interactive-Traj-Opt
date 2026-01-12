@@ -1,0 +1,23 @@
+Log file created at: 2026/01/12 06:46:36
+Running on machine: 8636a763381c
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+E0112 06:46:36.038276 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.038726 44525 test_multi_car_planning.cpp:178] Planning failed for car 0: Path search failed
+E0112 06:46:36.084308 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.084412 44525 test_multi_car_planning.cpp:238] Car 0 planning failed: Path search failed
+E0112 06:46:36.084721 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.084806 44525 test_multi_car_planning.cpp:238] Car 1 planning failed: Path search failed
+E0112 06:46:36.085058 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.085140 44525 test_multi_car_planning.cpp:238] Car 2 planning failed: Path search failed
+E0112 06:46:36.085433 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.085517 44525 test_multi_car_planning.cpp:238] Car 3 planning failed: Path search failed
+E0112 06:46:36.085768 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.085852 44525 test_multi_car_planning.cpp:238] Car 4 planning failed: Path search failed
+E0112 06:46:36.086153 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.086232 44525 test_multi_car_planning.cpp:238] Car 5 planning failed: Path search failed
+E0112 06:46:36.086488 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.086568 44525 test_multi_car_planning.cpp:238] Car 6 planning failed: Path search failed
+E0112 06:46:36.086855 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.086941 44525 test_multi_car_planning.cpp:238] Car 7 planning failed: Path search failed
+E0112 06:46:36.114575 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.114677 44525 test_multi_car_planning.cpp:178] Planning failed for car 0: Path search failed

@@ -1,0 +1,18 @@
+Log file created at: 2026/01/12 07:45:12
+Running on machine: 8636a763381c
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W0112 07:45:12.442858 98824 kino_astar.cpp:260] one shot! iter num: 73
+W0112 07:45:13.633780 98824 kino_astar.cpp:260] one shot! iter num: 73
+W0112 07:45:14.965389 98824 kino_astar.cpp:260] one shot! iter num: 73
+W0112 07:45:15.241429 98824 traj_optimizer.cpp:113] L-BFGS optimization failed with code: -1009
+W0112 07:45:16.026026 98824 kino_astar.cpp:260] one shot! iter num: 73
+W0112 07:45:17.355304 98824 kino_astar.cpp:260] one shot! iter num: 73
+W0112 07:45:17.645557 98824 traj_optimizer.cpp:113] L-BFGS optimization failed with code: -1009
+W0112 07:45:18.432045 98824 kino_astar.cpp:260] one shot! iter num: 73
+W0112 07:45:19.762290 98824 kino_astar.cpp:260] one shot! iter num: 73
+W0112 07:45:20.043358 98824 traj_optimizer.cpp:113] L-BFGS optimization failed with code: -1009
+W0112 07:45:20.833967 98824 kino_astar.cpp:260] one shot! iter num: 73
+W0112 07:45:22.158159 98824 kino_astar.cpp:260] one shot! iter num: 73
+W0112 07:45:22.444120 98824 traj_optimizer.cpp:113] L-BFGS optimization failed with code: -1009
+W0112 07:45:23.216971 98824 kino_astar.cpp:260] one shot! iter num: 75
+W0112 07:45:23.288570 98824 traj_optimizer.cpp:113] L-BFGS optimization failed with code: -1011

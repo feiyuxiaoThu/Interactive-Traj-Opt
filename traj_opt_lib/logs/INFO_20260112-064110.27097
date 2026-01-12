@@ -1,0 +1,4 @@
+Log file created at: 2026/01/12 06:41:10
+Running on machine: 8636a763381c
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I0112 06:41:10.803886 27097 test_simple_planning.cpp:18] ========================================

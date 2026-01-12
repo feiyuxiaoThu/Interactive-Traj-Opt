@@ -1,0 +1,10 @@
+Log file created at: 2026/01/12 06:46:19
+Running on machine: 8636a763381c
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I0112 06:46:19.487464 44368 test_kino_astar.cpp:14] === Kino A* Path Search Test ===
+I0112 06:46:19.493058 44368 test_kino_astar.cpp:29] 
+=== Test 1: Simple straight line ===
+W0112 06:46:19.494201 44368 kino_astar.cpp:283] KinoSearch: Reach the max search time
+I0112 06:46:19.495132 44368 test_kino_astar.cpp:56] 
+=== Test 2: With obstacles ===
+W0112 06:46:19.496521 44368 kino_astar.cpp:283] KinoSearch: Reach the max search time

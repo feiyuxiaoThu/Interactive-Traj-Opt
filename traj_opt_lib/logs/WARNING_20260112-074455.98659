@@ -1,0 +1,5 @@
+Log file created at: 2026/01/12 07:44:55
+Running on machine: 8636a763381c
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W0112 07:44:55.198010 98659 kino_astar.cpp:260] one shot! iter num: 28
+W0112 07:44:55.358577 98659 traj_optimizer.cpp:113] L-BFGS optimization failed with code: -1009

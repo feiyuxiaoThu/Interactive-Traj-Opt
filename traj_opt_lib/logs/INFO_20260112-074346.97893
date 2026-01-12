@@ -1,0 +1,19 @@
+Log file created at: 2026/01/12 07:43:46
+Running on machine: 8636a763381c
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I0112 07:43:46.544847 97893 test_kino_simple.cpp:12] ========================================
+I0112 07:43:46.545814 97893 test_kino_simple.cpp:13] Simple Kino A* Test
+I0112 07:43:46.545820 97893 test_kino_simple.cpp:14] ========================================
+I0112 07:43:46.573933 97893 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 07:43:46.573949 97893 planner.cpp:18] Planner initialized successfully
+I0112 07:43:46.573951 97893 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 07:43:46.573969 97893 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 07:43:46.573973 97893 planner.cpp:33] Map set
+I0112 07:43:46.573975 97893 test_kino_simple.cpp:74] Planning from (0, -20) to (0, 20)
+I0112 07:43:46.573978 97893 test_kino_simple.cpp:76] Distance: 40
+I0112 07:43:46.573989 97893 planner.cpp:64] Planning from (0, -20, 1.57) to (0, 20, 1.57)
+I0112 07:43:46.573992 97893 planner.cpp:68] Stage 1: Path searching...
+W0112 07:43:46.574190 97893 planner.cpp:142] Kino A* search failed with status: 3
+E0112 07:43:46.575511 97893 planner.cpp:73] Path search failed
+E0112 07:43:46.575968 97893 test_kino_simple.cpp:89] Planning failed: Path search failed
+I0112 07:43:46.576067 97893 test_kino_simple.cpp:90] Test FAILED

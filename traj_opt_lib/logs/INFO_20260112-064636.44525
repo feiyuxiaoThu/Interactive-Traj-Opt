@@ -1,0 +1,130 @@
+Log file created at: 2026/01/12 06:46:36
+Running on machine: 8636a763381c
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I0112 06:46:36.012554 44525 test_multi_car_planning.cpp:274] ========================================
+I0112 06:46:36.013267 44525 test_multi_car_planning.cpp:275] Multi-Car Planning Test
+I0112 06:46:36.013270 44525 test_multi_car_planning.cpp:276] ========================================
+I0112 06:46:36.030680 44525 test_multi_car_planning.cpp:52] Created empty map: 240x240 at origin (-120, -120)
+I0112 06:46:36.030709 44525 test_multi_car_planning.cpp:288] Vehicle parameters: length=4.8, width=2.1, wheelbase=3, max_vel=6
+I0112 06:46:36.030711 44525 test_multi_car_planning.cpp:294] 
+=== Test 1: Single Car Planning ===
+I0112 06:46:36.030712 44525 test_multi_car_planning.cpp:145] Testing single car planning for car 0
+I0112 06:46:36.037601 44525 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 06:46:36.037611 44525 planner.cpp:18] Planner initialized successfully
+I0112 06:46:36.037612 44525 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 06:46:36.037616 44525 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 06:46:36.037618 44525 planner.cpp:33] Map set
+I0112 06:46:36.037621 44525 planner.cpp:64] Planning from (0, -40, 1.57) to (0, 40, 1.57)
+I0112 06:46:36.037623 44525 planner.cpp:68] Stage 1: Path searching...
+W0112 06:46:36.037806 44525 planner.cpp:142] Kino A* search failed with status: 3
+E0112 06:46:36.038276 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.038726 44525 test_multi_car_planning.cpp:178] Planning failed for car 0: Path search failed
+I0112 06:46:36.039937 44525 test_multi_car_planning.cpp:296] Test 1: FAILED
+I0112 06:46:36.039949 44525 test_multi_car_planning.cpp:299] 
+=== Test 2: Multi-Car Planning ===
+I0112 06:46:36.039950 44525 test_multi_car_planning.cpp:195] Testing multi-car planning with 8 cars
+I0112 06:46:36.042855 44525 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 06:46:36.042861 44525 planner.cpp:18] Planner initialized successfully
+I0112 06:46:36.042862 44525 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 06:46:36.042867 44525 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 06:46:36.042870 44525 planner.cpp:33] Map set
+I0112 06:46:36.049212 44525 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 06:46:36.049221 44525 planner.cpp:18] Planner initialized successfully
+I0112 06:46:36.049221 44525 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 06:46:36.049224 44525 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 06:46:36.049225 44525 planner.cpp:33] Map set
+I0112 06:46:36.055997 44525 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 06:46:36.056005 44525 planner.cpp:18] Planner initialized successfully
+I0112 06:46:36.056007 44525 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 06:46:36.056010 44525 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 06:46:36.056012 44525 planner.cpp:33] Map set
+I0112 06:46:36.061475 44525 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 06:46:36.061482 44525 planner.cpp:18] Planner initialized successfully
+I0112 06:46:36.061483 44525 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 06:46:36.061486 44525 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 06:46:36.061487 44525 planner.cpp:33] Map set
+I0112 06:46:36.066520 44525 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 06:46:36.066527 44525 planner.cpp:18] Planner initialized successfully
+I0112 06:46:36.066529 44525 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 06:46:36.066530 44525 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 06:46:36.066532 44525 planner.cpp:33] Map set
+I0112 06:46:36.072309 44525 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 06:46:36.072319 44525 planner.cpp:18] Planner initialized successfully
+I0112 06:46:36.072319 44525 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 06:46:36.072321 44525 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 06:46:36.072324 44525 planner.cpp:33] Map set
+I0112 06:46:36.077361 44525 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 06:46:36.077497 44525 planner.cpp:18] Planner initialized successfully
+I0112 06:46:36.077499 44525 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 06:46:36.077502 44525 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 06:46:36.077502 44525 planner.cpp:33] Map set
+I0112 06:46:36.084064 44525 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 06:46:36.084072 44525 planner.cpp:18] Planner initialized successfully
+I0112 06:46:36.084074 44525 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 06:46:36.084076 44525 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 06:46:36.084079 44525 planner.cpp:33] Map set
+I0112 06:46:36.084081 44525 planner.cpp:64] Planning from (0, -40, 1.57) to (0, 40, 1.57)
+I0112 06:46:36.084084 44525 planner.cpp:68] Stage 1: Path searching...
+W0112 06:46:36.084236 44525 planner.cpp:142] Kino A* search failed with status: 3
+E0112 06:46:36.084308 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.084412 44525 test_multi_car_planning.cpp:238] Car 0 planning failed: Path search failed
+I0112 06:46:36.084499 44525 planner.cpp:64] Planning from (28.28, -28.28, 2.36) to (-28.28, 28.28, 2.36)
+I0112 06:46:36.084503 44525 planner.cpp:68] Stage 1: Path searching...
+W0112 06:46:36.084672 44525 planner.cpp:142] Kino A* search failed with status: 3
+E0112 06:46:36.084721 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.084806 44525 test_multi_car_planning.cpp:238] Car 1 planning failed: Path search failed
+I0112 06:46:36.084887 44525 planner.cpp:64] Planning from (40, 0, 3.14) to (-40, 0, 3.14)
+I0112 06:46:36.084890 44525 planner.cpp:68] Stage 1: Path searching...
+W0112 06:46:36.085018 44525 planner.cpp:142] Kino A* search failed with status: 3
+E0112 06:46:36.085058 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.085140 44525 test_multi_car_planning.cpp:238] Car 2 planning failed: Path search failed
+I0112 06:46:36.085218 44525 planner.cpp:64] Planning from (28.28, 28.28, -2.36) to (-28.28, -28.28, -2.36)
+I0112 06:46:36.085222 44525 planner.cpp:68] Stage 1: Path searching...
+W0112 06:46:36.085386 44525 planner.cpp:142] Kino A* search failed with status: 3
+E0112 06:46:36.085433 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.085517 44525 test_multi_car_planning.cpp:238] Car 3 planning failed: Path search failed
+I0112 06:46:36.085597 44525 planner.cpp:64] Planning from (0, 40, -1.57) to (0, -40, -1.57)
+I0112 06:46:36.085601 44525 planner.cpp:68] Stage 1: Path searching...
+W0112 06:46:36.085721 44525 planner.cpp:142] Kino A* search failed with status: 3
+E0112 06:46:36.085768 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.085852 44525 test_multi_car_planning.cpp:238] Car 4 planning failed: Path search failed
+I0112 06:46:36.085937 44525 planner.cpp:64] Planning from (-28.28, 28.28, -0.79) to (28.28, -28.28, -0.79)
+I0112 06:46:36.085939 44525 planner.cpp:68] Stage 1: Path searching...
+W0112 06:46:36.086105 44525 planner.cpp:142] Kino A* search failed with status: 3
+E0112 06:46:36.086153 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.086232 44525 test_multi_car_planning.cpp:238] Car 5 planning failed: Path search failed
+I0112 06:46:36.086310 44525 planner.cpp:64] Planning from (-40, 0, 0) to (40, 0, 0)
+I0112 06:46:36.086313 44525 planner.cpp:68] Stage 1: Path searching...
+W0112 06:46:36.086442 44525 planner.cpp:142] Kino A* search failed with status: 3
+E0112 06:46:36.086488 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.086568 44525 test_multi_car_planning.cpp:238] Car 6 planning failed: Path search failed
+I0112 06:46:36.086642 44525 planner.cpp:64] Planning from (-28.28, -28.28, 0.79) to (28.28, 28.28, 0.79)
+I0112 06:46:36.086644 44525 planner.cpp:68] Stage 1: Path searching...
+W0112 06:46:36.086814 44525 planner.cpp:142] Kino A* search failed with status: 3
+E0112 06:46:36.086855 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.086941 44525 test_multi_car_planning.cpp:238] Car 7 planning failed: Path search failed
+I0112 06:46:36.087100 44525 test_multi_car_planning.cpp:243] Multi-car planning result: 0/8 cars succeeded
+I0112 06:46:36.098837 44525 test_multi_car_planning.cpp:301] Test 2: FAILED
+I0112 06:46:36.098856 44525 test_multi_car_planning.cpp:304] 
+=== Test 3: Planning with Obstacles ===
+I0112 06:46:36.112102 44525 test_multi_car_planning.cpp:84] Created map with obstacles
+I0112 06:46:36.112111 44525 test_multi_car_planning.cpp:145] Testing single car planning for car 0
+I0112 06:46:36.114336 44525 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 06:46:36.114346 44525 planner.cpp:18] Planner initialized successfully
+I0112 06:46:36.114346 44525 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 06:46:36.114351 44525 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 06:46:36.114354 44525 planner.cpp:33] Map set
+I0112 06:46:36.114356 44525 planner.cpp:64] Planning from (0, -40, 1.57) to (0, 40, 1.57)
+I0112 06:46:36.114358 44525 planner.cpp:68] Stage 1: Path searching...
+W0112 06:46:36.114492 44525 planner.cpp:142] Kino A* search failed with status: 3
+E0112 06:46:36.114575 44525 planner.cpp:73] Path search failed
+E0112 06:46:36.114677 44525 test_multi_car_planning.cpp:178] Planning failed for car 0: Path search failed
+I0112 06:46:36.115703 44525 test_multi_car_planning.cpp:307] Test 3: FAILED
+I0112 06:46:36.115710 44525 test_multi_car_planning.cpp:310] 
+========================================
+I0112 06:46:36.115711 44525 test_multi_car_planning.cpp:311] Test Summary
+I0112 06:46:36.115712 44525 test_multi_car_planning.cpp:312] ========================================
+I0112 06:46:36.115713 44525 test_multi_car_planning.cpp:313] Test 1 (Single Car): FAILED
+I0112 06:46:36.115715 44525 test_multi_car_planning.cpp:314] Test 2 (Multi-Car): FAILED
+I0112 06:46:36.115715 44525 test_multi_car_planning.cpp:315] Test 3 (With Obstacles): FAILED
+I0112 06:46:36.115716 44525 test_multi_car_planning.cpp:318] Overall: SOME TESTS FAILED

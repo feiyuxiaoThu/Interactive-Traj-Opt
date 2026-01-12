@@ -1,0 +1,18 @@
+Log file created at: 2026/01/12 07:40:14
+Running on machine: 8636a763381c
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I0112 07:40:14.546674 95572 test_simple_planning.cpp:18] ========================================
+I0112 07:40:14.547384 95572 test_simple_planning.cpp:19] Simple Planning Test
+I0112 07:40:14.547387 95572 test_simple_planning.cpp:20] ========================================
+I0112 07:40:14.577841 95572 traj_optimizer.cpp:48] TrajectoryOptimizer initialized
+I0112 07:40:14.577854 95572 planner.cpp:18] Planner initialized successfully
+I0112 07:40:14.577855 95572 planner.cpp:19] Vehicle: length=4.8, width=2.1, wheelbase=3
+I0112 07:40:14.577872 95572 planner.cpp:21] Planning: time_budget=1.5, traj_piece_duration=2.5
+I0112 07:40:14.577876 95572 planner.cpp:33] Map set
+I0112 07:40:14.577877 95572 test_simple_planning.cpp:80] Planning from (0, -40) to (0, 40)
+I0112 07:40:14.577883 95572 planner.cpp:64] Planning from (0, -40, 1.57) to (0, 40, 1.57)
+I0112 07:40:14.577884 95572 planner.cpp:68] Stage 1: Path searching...
+W0112 07:40:14.578066 95572 planner.cpp:142] Kino A* search failed with status: 3
+E0112 07:40:14.578538 95572 planner.cpp:73] Path search failed
+E0112 07:40:14.579139 95572 test_simple_planning.cpp:102] Planning failed: Path search failed
+I0112 07:40:14.579241 95572 test_simple_planning.cpp:103] Test FAILED

@@ -1,0 +1,55 @@
+# 车辆参数
+vehicle:
+  length: 4.8
+  width: 2.1
+  wheelbase: 3.0
+  max_velocity: 6.0
+  max_acceleration: 3.0
+  max_curvature: 0.3
+  d_cr: 1.3864
+
+# 规划参数
+planning:
+  time_budget: 1.5
+  traj_piece_duration: 2.5
+  traj_resolution: 8
+  dense_traj_resolution: 20
+
+# 路径搜索参数
+search:
+  horizon: 50.0
+  yaw_resolution: 0.3
+  lambda_heuristic: 5.0
+  allocate_num: 100000
+  check_num: 5
+  max_search_time: 1000.1
+  traj_forward_penalty: 1.0
+  traj_back_penalty: 2.5
+  traj_gear_switch_penalty: 15.0
+  traj_steer_penalty: 0.5
+  traj_steer_change_penalty: 0.0
+  step_arc: 0.9
+  checkl: 0.9
+
+# 优化参数
+optimization:
+  traj_resolution: 8
+  des_traj_resolution: 20
+  wei_feas: 1000.0
+  wei_uniform: 0.0
+  wei_sqrvar: 100.0
+  wei_time: 100.0
+  dyn_obs_clearance: 1.0
+  wei_surround_stage1: 0.0
+  wei_topo_stage1: 1000.0
+  wei_surround_stage2: 7000.0
+  wei_topo_stage2: 10000.0
+  half_margin: 0.25
+
+# 地图参数
+map:
+  resolution: 0.1
+  origin_x: -120.0
+  origin_y: -120.0
+  map_size_x: 240.0
+  map_size_y: 240.0
