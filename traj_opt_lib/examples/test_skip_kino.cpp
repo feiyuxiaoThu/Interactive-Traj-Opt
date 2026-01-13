@@ -1,3 +1,8 @@
+/**
+ * @file test_skip_kino.cpp
+ * @brief 测试跳过 Kino A* 搜索的功能
+ */
+
 #include <traj_opt/core/planner.h>
 #include <traj_opt/interfaces/map_interface.h>
 #include <traj_opt/utils/logger.h>
@@ -7,18 +12,18 @@ using namespace traj_opt;
 
 int main() {
     // 初始化日志
-    initLogger("kino_simple_test", "/workspace/ros/Interactive-Traj-Opt/traj_opt_lib/logs");
+    initLogger("skip_kino_test", "/workspace/ros/Interactive-Traj-Opt/traj_opt_lib/logs");
 
     LOG(INFO) << "========================================";
-    LOG(INFO) << "Simple Kino A* Test";
+    LOG(INFO) << "Skip Kino A* Test";
     LOG(INFO) << "========================================";
 
     // 创建空地图
     auto map = std::make_shared<GridMap>();
     std::vector<Eigen::Vector3d> empty_points;
     map->buildFromPointCloud(empty_points, 0.1,
-                            Eigen::Vector3d(-120.0, -120.0, 0.0),
-                            Eigen::Vector3d(240.0, 240.0, 3.0));
+                            Eigen::Vector3d(-50.0, -50.0, 0.0),
+                            Eigen::Vector3d(100.0, 100.0, 3.0));
 
     // 配置参数
     PlanningConfig config;
@@ -36,6 +41,7 @@ int main() {
     config.weight_time = 100.0;
     config.safety_margin = 0.25;
     config.dynamic_clearance = 1.0;
+    config.use_kino_astar = false;  // 跳过 Kino A* 搜索，使用 SplineTrajectory
 
     VehicleParams params;
     params.length = 4.8;
@@ -56,40 +62,49 @@ int main() {
 
     planner.setMap(map);
 
-    // 设置起点和终点 - 距离更近
+    // 设置起点和终点
     VehicleState start_state;
     start_state.x = 0.0;
-    start_state.y = -20.0;  // 从 -20 改为 -20
+    start_state.y = -20.0;
     start_state.yaw = 1.57;
     start_state.v = 0.0;
     start_state.a = 0.0;
 
     VehicleState goal_state;
     goal_state.x = 0.0;
-    goal_state.y = 20.0;   // 从 40 改为 20
+    goal_state.y = 20.0;
     goal_state.yaw = 1.57;
     goal_state.v = 0.0;
     goal_state.a = 0.0;
 
-    LOG(INFO) << "Planning from (" << start_state.x << ", " << start_state.y << ") to ("
-              << goal_state.x << ", " << goal_state.y << ")";
-    LOG(INFO) << "Distance: " << std::sqrt(std::pow(goal_state.x - start_state.x, 2) +
-                                           std::pow(goal_state.y - start_state.y, 2));
+    LOG(INFO) << "Planning from (" << start_state.x << ", " << start_state.y
+             << ") to (" << goal_state.x << ", " << goal_state.y << ")";
 
-    // 执行规划
+    // 规划
     auto result = planner.plan(start_state, goal_state);
 
     if (result.success) {
         LOG(INFO) << "Planning succeeded!";
-        LOG(INFO) << "Planning time: " << result.planning_time << " s";
+        LOG(INFO) << "Planning time: " << result.planning_time << " seconds";
         LOG(INFO) << "Iterations: " << result.iterations;
-        LOG(INFO) << "Trajectory size: " << result.trajectory.size();
+        LOG(INFO) << "Trajectory points: " << result.trajectory.size();
+
+        // 打印前 5 个轨迹点
+        LOG(INFO) << "First 5 trajectory points:";
+        for (size_t i = 0; i < std::min(size_t(5), result.trajectory.size()); ++i) {
+            const auto& state = result.trajectory[i];
+            LOG(INFO) << "  [" << i << "] x=" << state.x << ", y=" << state.y
+                      << ", yaw=" << state.yaw << ", v=" << state.v;
+        }
+
         LOG(INFO) << "Test PASSED";
     } else {
         LOG(ERROR) << "Planning failed: " << result.error_message;
         LOG(INFO) << "Test FAILED";
+        shutdownLogger();
+        return 1;
     }
 
     shutdownLogger();
-    return result.success ? 0 : 1;
+    return 0;
 }

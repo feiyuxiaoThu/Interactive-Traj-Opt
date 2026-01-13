@@ -1,6 +1,0 @@
-Log file created at: 2026/01/12 07:43:46
-Running on machine: 8636a763381c
-Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
-W0112 07:43:46.574190 97893 planner.cpp:142] Kino A* search failed with status: 3
-E0112 07:43:46.575511 97893 planner.cpp:73] Path search failed
-E0112 07:43:46.575968 97893 test_kino_simple.cpp:89] Planning failed: Path search failed

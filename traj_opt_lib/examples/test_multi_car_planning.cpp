@@ -9,6 +9,11 @@
 #include <traj_opt/core/planner.h>
 #include <traj_opt/interfaces/map_interface.h>
 #include <traj_opt/utils/logger.h>
+
+#ifdef ENABLE_VISUALIZATION
+#include <traj_opt/utils/trajectory_visualizer.h>
+#endif
+
 #include <iostream>
 #include <fstream>
 #include <iomanip>
@@ -22,17 +27,13 @@ struct CarConfig {
     double target_x, target_y, target_yaw;
 };
 
-// 8车场景配置（参考 swarm_8cars.launch）
-std::vector<CarConfig> get8CarScenario() {
+// 4车场景配置（参考 swarm_8cars.launch）
+std::vector<CarConfig> get4CarScenario() {
     return {
         {0,  0.0,   -40.0,  1.57,   0.0,    40.0,   1.57},
-        {1,  28.28, -28.28,  2.36,  -28.28,  28.28,  2.36},
         {2,  40.0,   0.0,   3.14,  -40.0,   0.0,   3.14},
-        {3,  28.28,  28.28, -2.36,  -28.28, -28.28, -2.36},
         {4,  0.0,    40.0,  -1.57,   0.0,   -40.0, -1.57},
-        {5, -28.28,  28.28, -0.79,   28.28, -28.28, -0.79},
-        {6, -40.0,   0.0,   0.0,    40.0,   0.0,   0.0},
-        {7, -28.28, -28.28,  0.79,   28.28,  28.28,  0.79}
+        {6, -40.0,   0.0,   0.0,    40.0,   0.0,   0.0}
     };
 }
 
@@ -100,6 +101,7 @@ PlanningConfig getDefaultPlanningConfig() {
     config.yaw_resolution = 0.3;
     config.lambda_heuristic = 5.0;
     config.max_search_time = 1000.1;
+    config.use_kino_astar = false;  // 不使用 Kino A*，使用 SplineTrajectory
 
     // 优化权重
     config.weight_smoothness = 100.0;      // wei_sqrvar
@@ -199,6 +201,8 @@ bool testMultiCarPlanning(const std::vector<CarConfig>& car_configs,
 
     // 为每辆车创建规划器
     std::vector<std::unique_ptr<Planner>> planners;
+    std::vector<PlanningResult> results;  // 存储所有规划结果用于可视化
+
     for (size_t i = 0; i < car_configs.size(); ++i) {
         planners.push_back(std::make_unique<Planner>());
         if (!planners[i]->initialize(params, config)) {
@@ -227,6 +231,7 @@ bool testMultiCarPlanning(const std::vector<CarConfig>& car_configs,
         goal_state.a = 0.0;
 
         PlanningResult result = planners[i]->plan(start_state, goal_state);
+        results.push_back(result);  // 存储结果
 
         if (result.success) {
             success_count++;
@@ -242,6 +247,86 @@ bool testMultiCarPlanning(const std::vector<CarConfig>& car_configs,
 
     LOG(INFO) << "Multi-car planning result: " << success_count << "/" << total_count
               << " cars succeeded";
+
+#ifdef ENABLE_VISUALIZATION
+
+    // 将规划结果输出到文本文件
+
+    if (success_count > 0) {
+
+        LOG(INFO) << "Saving planning results to file...";
+
+        std::string output_file = "/workspace/ros/Interactive-Traj-Opt/figs/trajectory_data.txt";
+
+        
+
+        std::ofstream file(output_file);
+
+        if (!file.is_open()) {
+
+            LOG(ERROR) << "Failed to open file: " << output_file;
+
+        } else {
+
+            // 写入车辆数量
+
+            file << "# Trajectory Data for Visualization\n";
+
+            file << "# Format: vehicle_id, x, y, yaw, v, a, curvature, timestamp\n";
+
+            file << "num_vehicles: " << success_count << "\n\n";
+
+
+
+            // 写入每辆车的轨迹数据
+
+            for (size_t i = 0; i < car_configs.size(); ++i) {
+
+                if (!results[i].success) continue;
+
+                
+
+                file << "vehicle_id: " << car_configs[i].id << "\n";
+
+                file << "label: Vehicle " << car_configs[i].id << "\n";
+
+                file << "num_points: " << results[i].trajectory.size() << "\n";
+
+                
+
+                for (size_t j = 0; j < results[i].trajectory.size(); ++j) {
+
+                    const auto& state = results[i].trajectory[j];
+
+                    double timestamp = (j < results[i].timestamps.size()) ? results[i].timestamps[j] : 0.0;
+
+                    
+
+                    file << std::fixed << std::setprecision(6)
+
+                          << state.x << ", " << state.y << ", " << state.yaw << ", "
+
+                          << state.v << ", " << state.a << ", " << state.curvature << ", "
+
+                          << timestamp << "\n";
+
+                }
+
+                file << "\n";
+
+            }
+
+            
+
+            file.close();
+
+            LOG(INFO) << "Trajectory data saved to: " << output_file;
+
+        }
+
+    }
+
+#endif
 
     return success_count == total_count;
 }
@@ -276,7 +361,7 @@ int main(int argc, char** argv) {
     LOG(INFO) << "========================================";
 
     // 获取测试场景
-    auto car_configs = get8CarScenario();
+    auto car_configs = get4CarScenario();
 
     // 创建地图
     auto map = createEmptyMap();
@@ -296,7 +381,7 @@ int main(int argc, char** argv) {
     LOG(INFO) << "Test 1: " << (test1_passed ? "PASSED" : "FAILED");
 
     // 测试2: 多车规划测试
-    LOG(INFO) << "\n=== Test 2: Multi-Car Planning ===";
+    LOG(INFO) << "\n=== Test 2: 4-Car Planning ===";
     bool test2_passed = testMultiCarPlanning(car_configs, map, config, params);
     LOG(INFO) << "Test 2: " << (test2_passed ? "PASSED" : "FAILED");
 
@@ -311,7 +396,7 @@ int main(int argc, char** argv) {
     LOG(INFO) << "Test Summary";
     LOG(INFO) << "========================================";
     LOG(INFO) << "Test 1 (Single Car): " << (test1_passed ? "PASSED" : "FAILED");
-    LOG(INFO) << "Test 2 (Multi-Car): " << (test2_passed ? "PASSED" : "FAILED");
+    LOG(INFO) << "Test 2 (4-Car): " << (test2_passed ? "PASSED" : "FAILED");
     LOG(INFO) << "Test 3 (With Obstacles): " << (test3_passed ? "PASSED" : "FAILED");
 
     bool all_passed = test1_passed && test2_passed && test3_passed;

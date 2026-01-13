@@ -86,6 +86,20 @@ struct PredictedTrajectory {
     PredictedTrajectory(int id) : vehicle_id(id) {}
 };
 
+// 协同车辆信息
+struct CooperativeVehicle {
+    int vehicle_id;                         // 车辆ID
+    int priority;                           // 优先级 (1: 本车优先, -1: 对方优先)
+    double interaction_distance;            // 交互距离 (m)
+    double interaction_time;                // 交互时间 (s)
+
+    CooperativeVehicle() : vehicle_id(-1), priority(0), 
+                         interaction_distance(0.0), interaction_time(0.0) {}
+
+    CooperativeVehicle(int id, int p) : vehicle_id(id), priority(p),
+                                        interaction_distance(0.0), interaction_time(0.0) {}
+};
+
 // 规划结果
 struct PlanningResult {
     bool success;                           // 规划是否成功
@@ -118,6 +132,7 @@ struct PlanningConfig {
     double yaw_resolution;          // 角度分辨率 (rad)
     double lambda_heuristic;        // 启发式权重
     int max_search_time;            // 最大搜索时间 (ms)
+    bool use_kino_astar;            // 是否使用 Kino A* 搜索（true: 使用 Kino A*, false: 使用 SplineTrajectory）
 
     // 优化权重
     double weight_smoothness;       // 平滑性权重
@@ -137,15 +152,30 @@ struct PlanningConfig {
     double weight_topology_stage2;  // 第二阶段拓扑权重
     double weight_uniform;          // 均匀时间权重
 
+    // 协同车辆配置
+    std::vector<CooperativeVehicle> cooperative_vehicles;  // 协同车辆列表
+    double cooperative_distance_threshold;  // 协同距离阈值 (m)
+    double cooperative_time_threshold;     // 协同时间阈值 (s)
+    bool auto_identify_cooperative;         // 是否自动识别协同车辆
+
+    // 多车协同决策矩阵 (与原始代码保持一致)
+    // decision_int_matrix_(i, j) = 1: ego 车优先
+    // decision_int_matrix_(i, j) = -1: sur 车优先
+    // decision_int_matrix_(i, j) = 0: 无约束（作为普通动态障碍物）
+    Eigen::MatrixXi decision_int_matrix;
+
     PlanningConfig()
         : time_budget(1.5), traj_piece_duration(2.5), traj_resolution(8),
           search_horizon(50.0), yaw_resolution(0.3), lambda_heuristic(5.0),
-          max_search_time(1000.1), weight_smoothness(100.0), weight_feasibility(1000.0),
+          max_search_time(1000.1), use_kino_astar(true),
+          weight_smoothness(100.0), weight_feasibility(1000.0),
           weight_obstacle(7000.0), weight_topology(10000.0), weight_time(100.0),
           safety_margin(0.25), dynamic_clearance(1.0),
           weight_surround_stage1(0.0), weight_topology_stage1(1000.0),
           weight_surround_stage2(7000.0), weight_topology_stage2(10000.0),
-          weight_uniform(100.0) {}
+          weight_uniform(100.0),
+          cooperative_distance_threshold(15.0), cooperative_time_threshold(5.0),
+          auto_identify_cooperative(true) {}
 };
 
 // 地图接口

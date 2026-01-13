@@ -48,6 +48,15 @@ void Planner::setPredictedTrajectories(const std::vector<PredictedTrajectory>& t
     LOG(INFO) << "Predicted trajectories set: " << trajectories.size() << " trajectories";
 }
 
+void Planner::setCooperativeVehicles(const std::vector<CooperativeVehicle>& cooperative_vehicles) {
+    config_.cooperative_vehicles = cooperative_vehicles;
+    LOG(INFO) << "Cooperative vehicles set: " << cooperative_vehicles.size() << " vehicles";
+    for (const auto& coop : cooperative_vehicles) {
+        LOG(INFO) << "  Vehicle " << coop.vehicle_id << ": priority=" << coop.priority
+                  << ", distance=" << coop.interaction_distance << "m";
+    }
+}
+
 PlanningResult Planner::plan(const VehicleState& start_state,
                              const VehicleState& goal_state) {
     PlanningResult result;
@@ -64,17 +73,28 @@ PlanningResult Planner::plan(const VehicleState& start_state,
     LOG(INFO) << "Planning from (" << start_state.x << ", " << start_state.y << ", " << start_state.yaw
              << ") to (" << goal_state.x << ", " << goal_state.y << ", " << goal_state.yaw << ")";
 
-    // 阶段1: 路径搜索
-    LOG(INFO) << "Stage 1: Path searching...";
-    std::vector<Eigen::Vector2d> path_points = searchPath(start_state, goal_state);
-
-    if (path_points.empty()) {
-        result.error_message = "Path search failed";
-        LOG(ERROR) << "Path search failed";
-        return result;
+    // 阶段1: 路径生成
+    LOG(INFO) << "Stage 1: Path generation...";
+    std::vector<Eigen::Vector2d> path_points;
+    if (config_.use_kino_astar) {
+        LOG(INFO) << "Using Kino A* for path search";
+        path_points = searchPath(start_state, goal_state);
+        if (path_points.empty()) {
+            result.error_message = "Kino A* path search failed";
+            LOG(ERROR) << "Kino A* path search failed";
+            return result;
+        }
+    } else {
+        LOG(INFO) << "Using SplineTrajectory for path generation";
+        path_points = generateSplinePath(start_state, goal_state);
+        if (path_points.empty()) {
+            result.error_message = "SplineTrajectory path generation failed";
+            LOG(ERROR) << "SplineTrajectory path generation failed";
+            return result;
+        }
     }
 
-    LOG(INFO) << "Path search completed: " << path_points.size() << " waypoints";
+    LOG(INFO) << "Path generation completed: " << path_points.size() << " waypoints";
 
     // 阶段2: 轨迹优化
     LOG(INFO) << "Stage 2: Trajectory optimization...";
@@ -171,7 +191,8 @@ Trajectory Planner::optimizeTrajectory(const VehicleState& start_state,
     // 调用轨迹优化器
     Trajectory traj = traj_optimizer_.optimize(start_state, goal_state,
                                                 inner_pts, durations, singularity,
-                                                obstacles_, predicted_trajs_, map_);
+                                                obstacles_, predicted_trajs_,
+                                                config_.cooperative_vehicles, map_);
 
     return traj;
 }
@@ -309,6 +330,77 @@ std::vector<VehicleState> Planner::extractTrajectoryStates(const Trajectory& tra
     }
 
     return states;
+}
+
+std::vector<Eigen::Vector2d> Planner::generateSplinePath(const VehicleState& start_state,
+                                                          const VehicleState& goal_state) {
+    std::vector<Eigen::Vector2d> path_points;
+
+    // 计算起点和终点之间的距离
+    Eigen::Vector2d start_pos(start_state.x, start_state.y);
+    Eigen::Vector2d goal_pos(goal_state.x, goal_state.y);
+    double distance = (goal_pos - start_pos).norm();
+
+    // 如果距离很小，直接返回起点和终点
+    if (distance < 0.1) {
+        path_points.push_back(start_pos);
+        path_points.push_back(goal_pos);
+        return path_points;
+    }
+
+    // 计算中间点的数量
+    int num_segments = std::max(5, int(distance / 5.0));  // 每 5 米一个段
+    num_segments = std::min(num_segments, 20);  // 最多 20 个段
+
+    // 使用 SplineTrajectory 生成平滑路径
+    std::vector<double> t_points;
+    SplineTrajectory::SplineVector<SplineTrajectory::CubicSplineND<2>::VectorType> spatial_points;
+
+    // 添加起点
+    t_points.push_back(0.0);
+    SplineTrajectory::CubicSplineND<2>::VectorType start_vec;
+    start_vec << start_state.x, start_state.y;
+    spatial_points.push_back(start_vec);
+
+    // 添加中间点（线性插值）
+    for (int i = 1; i < num_segments; ++i) {
+        double alpha = double(i) / double(num_segments);
+        Eigen::Vector2d interp_pos = (1.0 - alpha) * start_pos + alpha * goal_pos;
+        t_points.push_back(alpha);
+        SplineTrajectory::CubicSplineND<2>::VectorType vec;
+        vec << interp_pos(0), interp_pos(1);
+        spatial_points.push_back(vec);
+    }
+
+    // 添加终点
+    t_points.push_back(1.0);
+    SplineTrajectory::CubicSplineND<2>::VectorType goal_vec;
+    goal_vec << goal_state.x, goal_state.y;
+    spatial_points.push_back(goal_vec);
+
+    // 设置边界条件
+    SplineTrajectory::BoundaryConditions<2> bc;
+    SplineTrajectory::CubicSplineND<2>::VectorType start_vel, end_vel;
+    start_vel << start_state.v * std::cos(start_state.yaw),
+                start_state.v * std::sin(start_state.yaw);
+    end_vel << goal_state.v * std::cos(goal_state.yaw),
+              goal_state.v * std::sin(goal_state.yaw);
+    bc.start_velocity = start_vel;
+    bc.end_velocity = end_vel;
+
+    // 创建三次样条
+    SplineTrajectory::CubicSplineND<2> spline(t_points, spatial_points, bc);
+
+    // 获取轨迹并采样路径点
+    const auto& trajectory = spline.getTrajectory();
+    int num_samples = std::max(20, num_segments * 3);
+    for (int i = 0; i <= num_samples; ++i) {
+        double t = double(i) / double(num_samples);
+        SplineTrajectory::CubicSplineND<2>::VectorType pos = trajectory.getPos(t);
+        path_points.push_back(Eigen::Vector2d(pos(0), pos(1)));
+    }
+
+    return path_points;
 }
 
 } // namespace traj_opt

@@ -11,6 +11,7 @@
 #include "../path_searching/kino_astar.h"
 #include "../optimization/traj_optimizer.h"
 #include "../utils/logger.h"
+#include "../utils/SplineTrajectory.hpp"
 
 namespace traj_opt {
 
@@ -55,6 +56,12 @@ public:
      * @param trajectories 预测轨迹列表
      */
     void setPredictedTrajectories(const std::vector<PredictedTrajectory>& trajectories) override;
+
+    /**
+     * @brief 设置协同车辆列表
+     * @param cooperative_vehicles 协同车辆列表（由外部算法识别）
+     */
+    void setCooperativeVehicles(const std::vector<CooperativeVehicle>& cooperative_vehicles);
 
     /**
      * @brief 规划轨迹
@@ -108,6 +115,15 @@ private:
      */
     std::vector<Eigen::Vector2d> searchPath(const VehicleState& start_state,
                                              const VehicleState& goal_state);
+
+    /**
+     * @brief 使用 SplineTrajectory 生成初始路径
+     * @param start_state 起始状态
+     * @param goal_state 目标状态
+     * @return 生成的路径点
+     */
+    std::vector<Eigen::Vector2d> generateSplinePath(const VehicleState& start_state,
+                                                      const VehicleState& goal_state);
 
     /**
      * @brief 轨迹优化阶段
